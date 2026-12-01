@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>হাদিস সংগ্রহ | IMRAN ISLAMIC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #C9A227;
+      --gold-light: #E8CC6A;
+      --text: #F3EFE3;
+      --muted: #A9B5AE;
+      --card: rgba(255, 255, 255, 0.05);
+      --border: rgba(201, 162, 39, 0.25);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Noto Sans Bengali', 'Segoe UI', sans-serif;
+      background: linear-gradient(160deg, #06371F 0%, #070B0A 60%) fixed;
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(900px, 92%); margin: 0 auto; }
+    .hidden { display: none !important; }
+
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(6, 55, 31, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .brand { font-family: 'Amiri', serif; color: var(--gold-light); font-size: 18px; }
+    .btn-back {
+      color: var(--gold-light); font: inherit; font-size: 15px;
+      background: none; border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 8px; cursor: pointer;
+    }
+
+    .hero { text-align: center; padding: 36px 0 10px; }
+    h1 { font-size: 28px; color: var(--gold-light); margin: 0 0 6px; }
+    .muted { color: var(--muted); font-size: 14px; }
+    .msg { text-align: center; color: var(--muted); padding: 24px 0; }
+
+    .list { display: grid; gap: 12px; grid-template-columns: 1fr; margin-top: 20px; }
+    @media (min-width: 640px) { .list { grid-template-columns: 1fr 1fr; } }
+    .book-btn {
+      display: block; width: 100%; text-align: left;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px 18px;
+      color: var(--text); font: inherit; cursor: pointer;
+    }
+    .book-btn:hover { border-color: var(--gold); }
+    .book-title { font-weight: 600; color: var(--gold-light); font-size: 17px; }
+    .book-sub { font-size: 13px; color: var(--muted); }
+
+    .book-head { text-align: center; padding: 18px 0 6px; }
+    .book-head h2 { font-size: 22px; color: var(--gold-light); margin: 0 0 4px; }
+
+    input[type="search"] {
+      width: 100%; padding: 12px 16px; margin: 14px 0;
+      border-radius: 12px; border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05); color: var(--text);
+      font: inherit; font-size: 16px;
+    }
+
+    .hadith {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px; margin-bottom: 12px;
+    }
+    .hadith-no { font-size: 13px; color: var(--gold); margin-bottom: 6px; }
+    .hadith-text { font-size: 16px; margin: 0; }
+    .more-wrap { text-align: center; margin: 20px 0 40px; }
+    .footer-note { text-align: center; padding: 10px 0 40px; font-size: 13px; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="brand">IMRAN ISLAMIC</a>
+      <a href="index.html" class="btn-back">← হোম</a>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- বইয়ের তালিকা -->
+    <section id="bookView">
+      <div class="hero">
+        <h1>হাদিস সংগ্রহ</h1>
+        <p class="muted">একটি বই বেছে নিন</p>
+      </div>
+      <div id="bookList" class="list"></div>
+    </section>
+
+    <!-- হাদিসের তালিকা -->
+    <section id="hadithView" class="hidden">
+      <p><button id="backBtn" class="btn-back">← বইয়ের তালিকা</button></p>
+      <div class="book-head">
+        <h2 id="bookTitle"></h2>
+        <p id="bookSub" class="muted"></p>
+      </div>
+      <input type="search" id="searchBox" placeholder="হাদিস খুঁজুন (অনুবাদে শব্দ লিখুন)">
+      <div id="status" class="msg"></div>
+      <div id="hadithList"></div>
+      <div class="more-wrap">
+        <button id="moreBtn" class="btn-back hidden">আরও দেখান</button>
+      </div>
+    </section>
+
+    <p class="footer-note">
+      উৎস: fawazahmed0/hadith-api (public domain)। বাংলা ও ইংরেজি অনুবাদ উৎস ফাইল অনুযায়ী।
+    </p>
+  </main>
+
+  <script>
+    // বইয়ের তালিকা: শুধু যাচাই করা edition নাম
+    const BOOKS = [
+      { id: "ben-bukhari",   title: "সহীহ আল-বুখারি",     sub: "বাংলা অনুবাদ" },
+      { id: "ben-abudawud",  title: "সুনান আবু দাউদ",     sub: "বাংলা অনুবাদ" },
+      { id: "ben-ibnmajah",  title: "সুনান ইবনে মাজাহ",   sub: "বাংলা অনুবাদ" },
+      { id: "ben-malik",     title: "মুয়াত্তা মালিক",     sub: "বাংলা অনুবাদ" },
+      { id: "eng-bukhari",   title: "Sahih al-Bukhari",   sub: "English (Muhsin Khan)" },
+      { id: "eng-dehlawi",   title: "Forty Hadith (Dehlawi)", sub: "English" }
+    ];
+
+    const BASE = "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/";
+    const FALLBACK = "https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/editions/";
+    const PAGE_SIZE = 30;
+
+    const cache = {};        // বই একবার ডাউনলোড হলে এখানে থাকবে
+    let currentHadiths = []; // বর্তমানে দেখানো বইয়ের সব হাদিস
+    let filtered = [];       // সার্চের ফল
+    let shown = 0;           // কতটি দেখানো হয়েছে
+
+    const $ = (selector) => document.querySelector(selector);
+
+    function escapeHTML(text) {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // ===== বইয়ের তালিকা =====
+    function renderBookList() {
+      $("#bookList").innerHTML = BOOKS.map((b) => `
+        <button class="book-btn" data-id="${b.id}">
+          <div class="book-title">${escapeHTML(b.title)}</div>
+          <div class="book-sub">${escapeHTML(b.sub)}</div>
+        </button>
+      `).join("");
+    }
+
+    $("#bookList").addEventListener("click", (e) => {
+      const btn = e.target.closest(".book-btn");
+      if (btn) openBook(btn.dataset.id);
+    });
+
+    // ===== বই ডাউনলোড =====
+    async function fetchBook(id) {
+      if (cache[id]) return cache[id];
+
+      let res = null;
+      try {
+        res = await fetch(BASE + id + ".min.json");
+      } catch (e) {
+        res = null;
+      }
+      if (!res || !res.ok) {
+        res = await fetch(FALLBACK + id + ".min.json");
+      }
+      if (!res.ok) throw new Error("HTTP " + res.status);
+
+      const json = await res.json();
+      const hadiths = (json.hadiths || []).filter((h) => h.text && h.text.trim() !== "");
+      cache[id] = hadiths;
+      return hadiths;
+    }
+
+    // ===== বই খোলা =====
+    async function openBook(id) {
+      const book = BOOKS.find((b) => b.id === id);
+      $("#bookView").classList.add("hidden");
+      $("#hadithView").classList.remove("hidden");
+      $("#bookTitle").textContent = book.title;
+      $("#bookSub").textContent = book.sub;
+      $("#searchBox").value = "";
+      $("#hadithList").innerHTML = "";
+      $("#moreBtn").classList.add("hidden");
+      window.scrollTo(0, 0);
+
+      setStatus("হাদিস লোড হচ্ছে… প্রথম বার একটু সময় লাগতে পারে।");
+
+      try {
+        currentHadiths = await fetchBook(id);
+        if (currentHadiths.length === 0) {
+          setStatus("এই বইয়ের হাদিস এই কাঠামোয় পাওয়া যায়নি।");
+          return;
+        }
+        filtered = currentHadiths;
+        setStatus("");
+        resetList();
+      } catch (error) {
+        setStatus("বইটি লোড করা যায়নি। ইন্টারনেট চেক করে আবার চেষ্টা করুন।");
+        console.error(error);
+      }
+    }
+
+    function setStatus(text) {
+      $("#status").textContent = text;
+    }
+
+    // ===== তালিকা দেখানো =====
+    function resetList() {
+      shown = 0;
+      $("#hadithList").innerHTML = "";
+      if (filtered.length === 0) {
+        setStatus("কোনো হাদিস পাওয়া যায়নি।");
+        $("#moreBtn").classList.add("hidden");
+        return;
+      }
+      showMore();
+    }
+
+    function showMore() {
+      const next = filtered.slice(shown, shown + PAGE_SIZE);
+      $("#hadithList").insertAdjacentHTML("beforeend", next.map((h) => `
+        <div class="hadith">
+          <div class="hadith-no">হাদিস ${escapeHTML(h.hadithnumber)}</div>
+          <p class="hadith-text">${escapeHTML(h.text)}</p>
+        </div>
+      `).join(""));
+      shown += next.length;
+
+      $("#moreBtn").classList.toggle("hidden", shown >= filtered.length);
+    }
+
+    $("#moreBtn").addEventListener("click", showMore);
+
+    // ===== সার্চ =====
+    $("#searchBox").addEventListener("input", (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      filtered = q === ""
+        ? currentHadiths
+        : currentHadiths.filter((h) => h.text.toLowerCase().includes(q));
+      setStatus("");
+      resetList();
+    });
+
+    $("#backBtn").addEventListener("click", () => {
+      $("#hadithView").classList.add("hidden");
+      $("#bookView").classList.remove("hidden");
+      window.scrollTo(0, 0);
+    });
+
+    renderBookList();
+  </script>
+</body>
+</html>
