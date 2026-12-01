@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ডিজিটাল তাসবিহ | IMRAN ISLAMIC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #C9A227;
+      --gold-light: #E8CC6A;
+      --text: #F3EFE3;
+      --muted: #A9B5AE;
+      --card: rgba(255, 255, 255, 0.05);
+      --border: rgba(201, 162, 39, 0.25);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Noto Sans Bengali', 'Segoe UI', sans-serif;
+      background: linear-gradient(160deg, #06371F 0%, #070B0A 60%) fixed;
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(560px, 92%); margin: 0 auto; }
+
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(6, 55, 31, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .brand { font-family: 'Amiri', serif; color: var(--gold-light); font-size: 18px; }
+    .btn-back {
+      color: var(--gold-light); font: inherit; font-size: 15px;
+      background: none; border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 8px; cursor: pointer;
+    }
+
+    h1 { text-align: center; font-size: 26px; color: var(--gold-light); margin: 26px 0 6px; }
+    .muted { color: var(--muted); font-size: 14px; text-align: center; }
+
+    .presets { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 20px 0; }
+    @media (min-width: 520px) { .presets { grid-template-columns: 1fr 1fr; } }
+    .preset {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px 14px; color: var(--text);
+      font: inherit; text-align: left; cursor: pointer;
+    }
+    .preset.active { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset; }
+    .preset .ar {
+      font-family: 'Amiri', serif; font-size: 22px;
+      color: var(--gold-light); direction: rtl; display: block;
+    }
+    .preset small { color: var(--muted); font-size: 13px; }
+
+    .counter-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 24px; text-align: center;
+    }
+    .zikr-ar {
+      font-family: 'Amiri', serif; font-size: 30px;
+      color: var(--gold-light); direction: rtl; margin: 0 0 4px;
+    }
+    .zikr-bn { font-size: 15px; color: var(--muted); margin: 0 0 14px; }
+
+    .count {
+      font-size: 72px; font-weight: 700; color: var(--text);
+      line-height: 1.1; margin: 6px 0;
+    }
+    .target { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+
+    .tap-btn {
+      width: 180px; height: 180px; border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: radial-gradient(circle, #0B5D3B 0%, #06371F 70%);
+      color: var(--gold-light); font: inherit; font-size: 18px;
+      cursor: pointer; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      transition: transform 0.1s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tap-btn:active { transform: scale(0.96); }
+
+    .actions { display: flex; gap: 10px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+    .action-btn {
+      background: none; border: 1px solid var(--border);
+      color: var(--gold-light); font: inherit; font-size: 15px;
+      padding: 10px 18px; border-radius: 10px; cursor: pointer;
+    }
+    .action-btn:hover { border-color: var(--gold); }
+
+    .done { color: var(--gold-light); font-weight: 600; margin-top: 14px; min-height: 24px; }
+    .footer-note { text-align: center; font-size: 13px; color: var(--muted); padding: 24px 0 40px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="brand">IMRAN ISLAMIC</a>
+      <a href="index.html" class="btn-back">← হোম</a>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <h1>ডিজিটাল তাসবিহ</h1>
+    <p class="muted">যিকির বেছে নিন, তারপর বৃত্তে ট্যাপ করুন</p>
+
+    <div class="presets" id="presets"></div>
+
+    <div class="counter-card">
+      <p class="zikr-ar" id="zikrAr"></p>
+      <p class="zikr-bn" id="zikrBn"></p>
+
+      <div class="count" id="count">0</div>
+      <div class="target" id="target"></div>
+
+      <button class="tap-btn" id="tapBtn">ট্যাপ করুন</button>
+
+      <div class="actions">
+        <button class="action-btn" id="undoBtn">↶ এক ধাপ ফিরুন</button>
+        <button class="action-btn" id="resetBtn">↺ রিসেট</button>
+      </div>
+
+      <div class="done" id="doneMsg"></div>
+    </div>
+
+    <p class="footer-note">
+      প্রতিটি যিকিরের গণনা আপনার ফোনে সংরক্ষিত থাকে, পেজ বন্ধ করলেও।
+    </p>
+  </main>
+
+  <script>
+    // ===== যিকিরের তালিকা (প্রচলিত ও সহীহ হাদিসে বর্ণিত) =====
+    const ZIKRS = [
+      { ar: "سُبْحَانَ اللَّهِ", bn: "আল্লাহ পবিত্র", target: 33 },
+      { ar: "الْحَمْدُ لِلَّهِ", bn: "সব প্রশংসা আল্লাহর", target: 33 },
+      { ar: "اللَّهُ أَكْبَرُ", bn: "আল্লাহ সবচেয়ে মহান", target: 34 },
+      { ar: "لَا إِلَٰهَ إِلَّا اللَّهُ", bn: "আল্লাহ ছাড়া কোনো ইলাহ নেই", target: 100 },
+      { ar: "أَسْتَغْفِرُ اللَّهَ", bn: "আমি আল্লাহর কাছে ক্ষমা চাই", target: 100 },
+      { ar: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ", bn: "আল্লাহ পবিত্র, তাঁর প্রশংসাসহ", target: 100 }
+    ];
+
+    const STORAGE_KEY = "imranTasbih";
+    let state = loadState();   // { index, counts: {0: 5, 1: 0, ...}, history: [] }
+    const $ = (selector) => document.querySelector(selector);
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && typeof saved.index === "number") return saved;
+      } catch (e) { /* ignore */ }
+      return { index: 0, counts: {}, history: [] };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) { /* ignore */ }
+    }
+
+    function currentCount() {
+      return state.counts[state.index] || 0;
+    }
+
+    // ===== যিকির বাছাই =====
+    function renderPresets() {
+      $("#presets").innerHTML = ZIKRS.map((z, i) => `
+        <button class="preset ${i === state.index ? "active" : ""}" data-i="${i}">
+          <span class="ar">${z.ar}</span>
+          <small>${z.bn} · ${z.target}বার</small>
+        </button>
+      `).join("");
+    }
+
+    $("#presets").addEventListener("click", (e) => {
+      const btn = e.target.closest(".preset");
+      if (!btn) return;
+      state.index = Number(btn.dataset.i);
+      state.history = [];
+      saveState();
+      renderAll();
+    });
+
+    // ===== গণনা দেখানো =====
+    function renderCounter() {
+      const z = ZIKRS[state.index];
+      const count = currentCount();
+
+      $("#zikrAr").textContent = z.ar;
+      $("#zikrBn").textContent = z.bn;
+      $("#count").textContent = count;
+      $("#target").textContent = `লক্ষ্য: ${z.target}`;
+
+      const done = count >= z.target;
+      $("#doneMsg").textContent = done ? "মাশা আল্লাহ! লক্ষ্য পূর্ণ হয়েছে।" : "";
+    }
+
+    function renderAll() {
+      renderPresets();
+      renderCounter();
+    }
+
+    // ===== ট্যাপ =====
+    $("#tapBtn").addEventListener("click", () => {
+      const z = ZIKRS[state.index];
+      const count = currentCount();
+      if (count >= z.target) return;   // লক্ষ্যের বেশি বাড়বে না
+
+      state.counts[state.index] = count + 1;
+      state.history.push(state.index);
+      saveState();
+      renderCounter();
+
+      if (navigator.vibrate) navigator.vibrate(15);
+    });
+
+    // ===== এক ধাপ ফেরত =====
+    $("#undoBtn").addEventListener("click", () => {
+      if (state.history.length === 0) return;
+      const last = state.history.pop();
+      state.counts[last] = Math.max(0, (state.counts[last] || 0) - 1);
+      saveState();
+      renderCounter();
+    });
+
+    // ===== রিসেট =====
+    $("#resetBtn").addEventListener("click", () => {
+      if (!confirm("এই যিকিরের গণনা শূন্য করতে চান?")) return;
+      state.counts[state.index] = 0;
+      state.history = [];
+      saveState();
+      renderCounter();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
