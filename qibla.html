@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>কিবলা দিক | IMRAN ISLAMIC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #C9A227;
+      --gold-light: #E8CC6A;
+      --text: #F3EFE3;
+      --muted: #A9B5AE;
+      --card: rgba(255, 255, 255, 0.05);
+      --border: rgba(201, 162, 39, 0.25);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Noto Sans Bengali', 'Segoe UI', sans-serif;
+      background: linear-gradient(160deg, #06371F 0%, #070B0A 60%) fixed;
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(560px, 92%); margin: 0 auto; }
+
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(6, 55, 31, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .brand { font-family: 'Amiri', serif; color: var(--gold-light); font-size: 18px; }
+    .btn-back {
+      color: var(--gold-light); font: inherit; font-size: 15px;
+      background: none; border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 8px; cursor: pointer;
+    }
+
+    h1 { text-align: center; font-size: 26px; color: var(--gold-light); margin: 26px 0 6px; }
+    .muted { color: var(--muted); font-size: 14px; text-align: center; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 24px; margin-top: 22px; text-align: center;
+    }
+
+    .compass {
+      position: relative;
+      width: 280px; height: 280px;
+      margin: 10px auto 18px;
+    }
+    .dial {
+      position: absolute; inset: 0;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: radial-gradient(circle, #0B5D3B 0%, #06371F 75%);
+      transition: transform 0.15s linear;
+    }
+    .dial .tick {
+      position: absolute; left: 50%; top: 50%;
+      width: 2px; height: 14px; background: var(--gold);
+      transform-origin: 50% 0;
+    }
+    .dial .north {
+      position: absolute; left: 50%; top: 10px;
+      transform: translateX(-50%);
+      color: #E8CC6A; font-weight: 700; font-size: 16px;
+    }
+    .qibla-marker {
+      position: absolute; left: 50%; top: 50%;
+      width: 0; height: 0;
+    }
+    .qibla-marker .dot {
+      position: absolute; left: -14px; top: -140px;
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--gold-light);
+      border: 2px solid #fff;
+      display: grid; place-items: center;
+      font-family: 'Amiri', serif; font-size: 18px; color: #1A1305;
+      box-shadow: 0 0 14px rgba(232, 204, 106, 0.7);
+    }
+    .center-dot {
+      position: absolute; left: 50%; top: 50%;
+      width: 14px; height: 14px; margin: -7px 0 0 -7px;
+      border-radius: 50%; background: var(--gold);
+    }
+
+    .angle { font-size: 22px; color: var(--gold-light); font-weight: 600; margin: 6px 0; }
+    .status { font-size: 14px; color: var(--muted); min-height: 40px; }
+    .info { font-size: 14px; color: var(--muted); margin-top: 10px; }
+
+    .btn {
+      display: inline-block; margin-top: 14px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #1A1305; border: none; font: inherit; font-weight: 600;
+      padding: 12px 26px; border-radius: 999px; cursor: pointer;
+    }
+    .tip {
+      font-size: 13px; color: var(--muted); margin-top: 20px;
+      padding: 0 6px;
+    }
+    .footer-note { text-align: center; font-size: 13px; color: var(--muted); padding: 24px 0 40px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="brand">IMRAN ISLAMIC</a>
+      <a href="index.html" class="btn-back">← হোম</a>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <h1>কিবলা দিক</h1>
+    <p class="muted">ফোনটি সমতল করে ধরুন, তারপর ঘোরান</p>
+
+    <div class="card">
+      <div class="compass">
+        <div class="dial" id="dial">
+          <div class="north">N</div>
+          <div class="qibla-marker" id="qiblaMarker">
+            <div class="dot">ক</div>
+          </div>
+          <div class="center-dot"></div>
+        </div>
+      </div>
+
+      <div class="angle" id="angleText">—</div>
+      <div class="info" id="infoText"></div>
+      <div class="status" id="statusText">লোকেশন ও কম্পাস চালু করতে নিচের বাটনে চাপুন।</div>
+
+      <button class="btn" id="startBtn">কিবলা খুঁজুন</button>
+    </div>
+
+    <p class="tip">
+      ভালো ফলাফলের জন্য: Chrome-এ খুলুন (Facebook বা অন্য অ্যাপের ভেতরে নয়), GPS চালু রাখুন, এবং ফোনটি ধাতব বস্তু বা চুম্বকের কাছে রাখবেন না। নির্ভুল না মনে হলে ফোনটি আটের মতো (∞) কয়েকবার ঘুরিয়ে ক্যালিব্রেট করুন।
+    </p>
+
+    <p class="footer-note">
+      কিবলার হিসাব: লোকেশন থেকে মক্কার কাবা (21.4225°N, 39.8262°E) পর্যন্ত গ্রেট-সার্কেল দিক।
+    </p>
+  </main>
+
+  <script>
+    // ===== কাবার স্থানাঙ্ক (মক্কা) =====
+    const KAABA_LAT = 21.4225;
+    const KAABA_LNG = 39.8262;
+
+    const $ = (selector) => document.querySelector(selector);
+
+    let qiblaBearing = null;   // উত্তর থেকে কাবার দিক (ডিগ্রি)
+    let listening = false;
+
+    // ===== কিবলা কোণ গণনা =====
+    function calcQibla(lat, lng) {
+      const toRad = (d) => d * Math.PI / 180;
+      const toDeg = (r) => r * 180 / Math.PI;
+
+      const phi1 = toRad(lat);
+      const phi2 = toRad(KAABA_LAT);
+      const dLng = toRad(KAABA_LNG - lng);
+
+      const y = Math.sin(dLng) * Math.cos(phi2);
+      const x = Math.cos(phi1) * Math.sin(phi2) - Math.sin(phi1) * Math.cos(phi2) * Math.cos(dLng);
+
+      return (toDeg(Math.atan2(y, x)) + 360) % 360;
+    }
+
+    // ===== দূরত্ব (কিলোমিটার) =====
+    function distanceKm(lat, lng) {
+      const R = 6371;
+      const toRad = (d) => d * Math.PI / 180;
+      const dLat = toRad(KAABA_LAT - lat);
+      const dLng = toRad(KAABA_LNG - lng);
+      const a = Math.sin(dLat / 2) ** 2 +
+                Math.cos(toRad(lat)) * Math.cos(toRad(KAABA_LAT)) * Math.sin(dLng / 2) ** 2;
+      return 2 * R * Math.asin(Math.sqrt(a));
+    }
+
+    // ===== লোকেশন =====
+    function getLocation() {
+      return new Promise((resolve, reject) => {
+        if (!navigator.geolocation) {
+          reject(new Error("no-geo"));
+          return;
+        }
+        navigator.geolocation.getCurrentPosition(
+          (pos) => resolve(pos.coords),
+          (err) => reject(err),
+          { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }
+        );
+      });
+    }
+
+    // ===== কম্পাস: ফোন কোন দিকে মুখ করে আছে =====
+    function handleOrientation(e) {
+      let heading = null;
+
+      if (typeof e.webkitCompassHeading === "number") {
+        // iPhone
+        heading = e.webkitCompassHeading;
+      } else if (e.absolute && typeof e.alpha === "number") {
+        // Android (absolute)
+        heading = (360 - e.alpha) % 360;
+      }
+
+      if (heading === null || qiblaBearing === null) return;
+
+      // ডায়াল উল্টো দিকে ঘোরাবে, যাতে কিবলা চিহ্ন সঠিক দিকে থাকে
+      $("#dial").style.transform = `rotate(${-heading}deg)`;
+
+      // কিবলা চিহ্ন উত্তর থেকে কত ডিগ্রি দূরে, সেটি সেট করা
+      $("#qiblaMarker").style.transform = `rotate(${qiblaBearing}deg)`;
+
+      // ফোনের সামনের দিক কিবলা থেকে কতটা দূরে
+      let diff = Math.round(((qiblaBearing - heading) % 360 + 360) % 360);
+      if (diff > 180) diff = 360 - diff;
+
+      const onTarget = diff <= 5;
+      $("#angleText").textContent = onTarget
+        ? "✓ আপনি কিবলার দিকে আছেন"
+        : `কিবলা: উত্তর থেকে ${Math.round(qiblaBearing)}° · ${diff}° দূরে`;
+    }
+
+    function startCompass() {
+      const handler = (e) => handleOrientation(e);
+      // Android Chrome-এ absolute event ভালো কাজ করে
+      window.addEventListener("deviceorientationabsolute", handler, true);
+      window.addEventListener("deviceorientation", handler, true);
+    }
+
+    // ===== শুরু =====
+    async function start() {
+      $("#startBtn").disabled = true;
+      $("#statusText").textContent = "লোকেশন খোঁজা হচ্ছে…";
+
+      try {
+        const coords = await getLocation();
+        qiblaBearing = calcQibla(coords.latitude, coords.longitude);
+        const km = Math.round(distanceKm(coords.latitude, coords.longitude));
+
+        $("#infoText").textContent = `কাবা থেকে আপনার দূরত্ব: প্রায় ${km.toLocaleString("bn-BD")} কিমি`;
+        $("#statusText").textContent = "কম্পাস চালু হচ্ছে… ফোনটি ধীরে ঘোরান।";
+
+        // iPhone-এ অনুমতি লাগে
+        if (typeof DeviceOrientationEvent !== "undefined" &&
+            typeof DeviceOrientationEvent.requestPermission === "function") {
+          const res = await DeviceOrientationEvent.requestPermission();
+          if (res !== "granted") throw new Error("compass-denied");
+        }
+
+        if (!listening) {
+          startCompass();
+          listening = true;
+        }
+        $("#statusText").textContent = "";
+        $("#startBtn").textContent = "আবার খুঁজুন";
+      } catch (err) {
+        console.error(err);
+        if (err && err.message === "compass-denied") {
+          $("#statusText").textContent = "কম্পাসের অনুমতি দেওয়া হয়নি। সেটিংস থেকে অনুমতি দিন।";
+        } else if (err && err.code === 1) {
+          $("#statusText").textContent = "লোকেশনের অনুমতি দেওয়া হয়নি। ব্রাউজারের অনুমতি দিন।";
+        } else {
+          $("#statusText").textContent = "লোকেশন বা কম্পাস পাওয়া যায়নি। GPS চালু করে আবার চেষ্টা করুন।";
+        }
+      } finally {
+        $("#startBtn").disabled = false;
+      }
+    }
+
+    // ===== ডায়ালে উত্তর-দক্ষিণ-পূর্ব-পশ্চিম চিহ্ন =====
+    function drawTicks() {
+      const dial = $("#dial");
+      for (let d = 0; d < 360; d += 30) {
+        const t = document.createElement("div");
+        t.className = "tick";
+        t.style.transform = `translate(-50%, 0) rotate(${d}deg) translateY(-130px)`;
+        dial.appendChild(t);
+      }
+    }
+
+    drawTicks();
+    $("#startBtn").addEventListener("click", start);
+  </script>
+</body>
+</html>
